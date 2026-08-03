@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-astro";
+---
+
+<BaseLayout title="Aster — Lorem Studio">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-xl">
+    <nav class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="/" class="font-display text-lg font-bold tracking-[-0.04em]" transition:name="site-mark">
+        LOREM<span class="text-accent">/</span>STUDIO
+      </a>
+      <a href="/" class="group inline-flex items-center gap-2 text-sm font-semibold">
+        <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-1" />
+        Back home
+      </a>
+    </nav>
+  </header>
+
+  <main class="pt-18">
+    <section class="mx-auto grid min-h-[calc(100vh-4.5rem)] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="hero-line mb-5 text-xs font-bold uppercase tracking-[0.18em] text-accent">Featured project — 2026</p>
+        <h1 class="hero-line font-display text-[clamp(5rem,13vw,10rem)] font-semibold leading-[0.8] tracking-[-0.08em]" transition:name="featured-title">
+          Aster
+        </h1>
+        <p class="hero-line mt-8 max-w-md text-pretty text-lg leading-8 text-ink/65">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+          posuere, justo vitae consequat dictum, erat nibh vulputate augue.
+        </p>
+        <div class="hero-line mt-10 flex flex-wrap gap-3">
+          {['Astro', 'Tailwind CSS', 'Motion'].map((tag) => (
+            <span class="rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold">{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid-field relative min-h-[520px] overflow-hidden rounded-[2.4rem] border border-ink/15 bg-[#d8c7ff]" transition:name="featured-visual">
+        <div class="absolute left-[13%] top-[13%] h-[74%] w-[74%] rounded-[36%_64%_52%_48%/48%_35%_65%_52%] bg-accent shadow-[0_40px_120px_rgba(94,23,235,.36)]">
+          <div class="absolute inset-[16%] rounded-full border border-white/40"></div>
+          <div class="absolute left-1/2 top-1/2 size-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ink text-white">
+      <div class="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[0.7fr_1.3fr]">
+        <div class="reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-soft">The challenge</p>
+          <h2 class="mt-4 font-display text-5xl font-semibold tracking-[-0.055em]">Make complexity feel calm.</h2>
+        </div>
+        <div class="reveal space-y-7 text-xl leading-9 text-white/65">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vitae tortor a massa dignissim tristique.</p>
+          <p>Praesent luctus, lacus nec feugiat elementum, magna risus efficitur erat, ut sagittis elit arcu at justo.</p>
+          <a href="#" class="inline-flex items-center gap-3 font-semibold text-white">
+            View repository <Github class="size-5" /> <ArrowUpRight class="size-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
