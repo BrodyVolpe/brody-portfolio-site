@@ -47,6 +47,15 @@ const emailAddress = "volpebrody@gmail.com";
           Work
         </a>
 
+        <a class="transition-colors hover:text-accent" href="#skills">
+          Skills
+        </a>
+
+        <a class="transition-colors hover:text-accent" href="#process">
+          Process
+        </a>
+
+
         <a class="transition-colors hover:text-accent" href="#about">
           About
         </a>
@@ -104,8 +113,10 @@ const emailAddress = "volpebrody@gmail.com";
             class="max-w-md text-pretty text-base leading-7 text-ink/70 sm:text-lg"
           >
             I’m Brody Volpe, a multidisciplinary designer and developer
-            nearing the completion of a program focused on visual design,
-            UX/UI, and computer science at Camosun College.
+            nearing the completion of the Interactive Media Development 
+            program at Camosun College. My focus is on visual design,
+            UX/UI andteam collaboration, and I'd love the opportunity 
+            to contribute my skills to your next project.
           </p>
 
           <a
@@ -590,88 +601,92 @@ const emailAddress = "volpebrody@gmail.com";
     </section>
 
     <!-- INTERACTIVE CAPABILITIES -->
-    <section class="capabilities-section mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <div class="reveal mb-12 grid gap-6 border-b border-line pb-6 lg:grid-cols-2">
-        <div>
-          <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Capabilities</p>
-          <h2 class="font-display text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">
-            Skills that connect.
-          </h2>
+    <section 
+      id ="skills"
+      class="capabilities-section mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+        <div class="reveal mb-12 grid gap-6 border-b border-line pb-6 lg:grid-cols-2">
+          <div>
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Capabilities</p>
+            <h2 class="font-display text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">
+              Skills that connect.
+            </h2>
+          </div>
+          <p class="max-w-xl self-end text-base leading-7 text-ink/65 lg:justify-self-end">
+            Explore how research, visual systems, code, and real-time tools work together in my practice.
+            Focus or hover a node to reveal the details.
+          </p>
         </div>
-        <p class="max-w-xl self-end text-base leading-7 text-ink/65 lg:justify-self-end">
-          Explore how research, visual systems, code, and real-time tools work together in my practice.
-          Focus or hover a node to reveal the details.
-        </p>
-      </div>
 
-      <div class="capability-stage reveal" data-capability-stage>
-        <svg class="capability-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M500 310 L210 150 M500 310 L790 145 M500 310 L160 450 M500 310 L830 460 M500 310 L500 545" />
-        </svg>
-        <div class="capability-core" aria-hidden="true">
-          <span>Design</span><strong>+</strong><span>Code</span>
+        <div class="capability-stage reveal" data-capability-stage>
+          <svg class="capability-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M500 310 L210 150 M500 310 L790 145 M500 310 L160 450 M500 310 L830 460 M500 310 L500 545" />
+          </svg>
+          <div class="capability-core" aria-hidden="true">
+            <span>Design</span><strong>+</strong><span>Code</span>
+          </div>
+          {
+            [
+              ["UX/UI Design", "User flows, prototyping, usability, and accessible interaction design.", "capability--one", "bg-aqua"],
+              ["Visual Design", "Typography, composition, brand systems, and polished interface direction.", "capability--two", "bg-coral"],
+              ["Front-End", "Responsive HTML, CSS, JavaScript, Astro, and production-minded UI.", "capability--three", "bg-orange"],
+              ["Unreal Engine", "Real-time environments, interaction systems, simulation, and cinematic work.", "capability--four", "bg-gold"],
+              ["Creative Technology", "Experiments that connect storytelling, motion, tools, and emerging media.", "capability--five", "bg-sage"],
+            ].map(([title, copy, position, colour], index) => (
+              <button
+                class={`capability-node ${position} ${colour}`}
+                type="button"
+                aria-expanded="false"
+                aria-controls={`capability-detail-${index}`}
+              >
+                <span class="capability-index">0{index + 1}</span>
+                <strong>{title}</strong>
+                <span id={`capability-detail-${index}`} class="capability-detail">{copy}</span>
+              </button>
+            ))
+          }
         </div>
-        {
-          [
-            ["UX/UI Design", "User flows, prototyping, usability, and accessible interaction design.", "capability--one", "bg-aqua"],
-            ["Visual Design", "Typography, composition, brand systems, and polished interface direction.", "capability--two", "bg-coral"],
-            ["Front-End", "Responsive HTML, CSS, JavaScript, Astro, and production-minded UI.", "capability--three", "bg-orange"],
-            ["Unreal Engine", "Real-time environments, interaction systems, simulation, and cinematic work.", "capability--four", "bg-gold"],
-            ["Creative Technology", "Experiments that connect storytelling, motion, tools, and emerging media.", "capability--five", "bg-sage"],
-          ].map(([title, copy, position, colour], index) => (
-            <button
-              class={`capability-node ${position} ${colour}`}
-              type="button"
-              aria-expanded="false"
-              aria-controls={`capability-detail-${index}`}
-            >
-              <span class="capability-index">0{index + 1}</span>
-              <strong>{title}</strong>
-              <span id={`capability-detail-${index}`} class="capability-detail">{copy}</span>
-            </button>
-          ))
-        }
-      </div>
     </section>
 
     <!-- PROCESS -->
-    <section class="process-section border-y border-line bg-surface/45 py-24 backdrop-blur-[2px] sm:py-32">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="reveal grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-          <div class="lg:sticky lg:top-28 lg:self-start">
-            <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">How I work</p>
-            <h2 class="font-display text-5xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-7xl">
-              From ambiguity to experience.
-            </h2>
-            <div class="process-lottie mt-10" data-lottie-src="/animations/process.lottie" aria-label="Placeholder for a future process animation">
-              <canvas aria-hidden="true"></canvas>
-              <div class="process-lottie-placeholder" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <p>Drop in a .lottie file</p>
+    <section
+      id="process" 
+      class="process-section border-y border-line bg-surface/45 py-24 backdrop-blur-[2px] sm:py-32">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8">
+          <div class="reveal grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+            <div class="lg:sticky lg:top-28 lg:self-start">
+              <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">How I work</p>
+              <h2 class="font-display text-5xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-7xl">
+                From curiosity to something real.
+              </h2>
+              <div class="process-lottie mt-10" data-lottie-src="/animations/process.lottie" aria-label="Placeholder for a future process animation">
+                <canvas aria-hidden="true"></canvas>
+                <div class="process-lottie-placeholder" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <p>Drop in a .lottie file</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <ol class="process-list" aria-label="Design and development process">
-            {
-              [
-                ["Discover", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. I clarify the people, constraints, and outcome before choosing a direction."],
-                ["Frame", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Research becomes a focused problem, an information model, and measurable priorities."],
-                ["Prototype", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. I make ideas tangible early, test assumptions, and improve the interaction through feedback."],
-                ["Build + refine", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Design and implementation evolve together until the experience feels coherent and resilient."],
-              ].map(([title, copy], index) => (
-                <li class="process-step">
-                  <span class="process-number">0{index + 1}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
+            <ol class="process-list" aria-label="Design and development process">
+              {
+                [
+                  ["Explore the possibilities", "I begin by asking questions, gathering references, and understanding the people, goals, and constraints behind the project. This creates space to consider different directions before committing to one."],
+                  ["Find the direction", "I organize what I’ve learned into a clear creative approach. Rough sketches, visual studies, user flows, and early concepts help define how the experience should look, feel, and behave."],
+                  ["Ideas become prototypes, interfaces, motion studies, or working builds. Creating something people can see and interact with makes it easier to test assumptions, gather feedback, and implement better solutions."],
+                  ["Refine the experience", "I bring the strongest ideas together and focus on the details—clarity, responsiveness, accessibility, motion, and visual polish. Design and development continue informing each other until the experience feels considered and complete."],
+                ].map(([title, copy], index) => (
+                  <li class="process-step">
+                    <span class="process-number">0{index + 1}</span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{copy}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
         </div>
-      </div>
     </section>
 
     <!-- ABOUT -->
