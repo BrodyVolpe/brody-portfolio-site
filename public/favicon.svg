@@ -1,4 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#5e17eb"/>
-  <path d="M17 43V21h8v15h22v7H17Z" fill="#fff"/>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  <rect
+    width="64"
+    height="64"
+    rx="16"
+    fill="#9e5975"
+  />
+
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="-2"
+    fill="#fffaf0"
+  >
+    BV
+  </text>
+
+  <circle
+    cx="52"
+    cy="12"
+    r="6"
+    fill="#e7d06c"
+  />
 </svg>
