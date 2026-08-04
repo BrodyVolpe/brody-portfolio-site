@@ -27,11 +27,13 @@ function initialiseCapabilities() {
 }
 
 function initialiseLenis() {
-  const lenis = new Lenis({
-    anchors: true,
-    lerp: 0.09,
-    smoothWheel: true,
-  });
+const lenis = new Lenis({
+  anchors: {
+    offset: 48,
+  },
+  lerp: 0.09,
+  smoothWheel: true,
+});;
   const update = (time: number) => lenis.raf(time * 1000);
   const sync = () => ScrollTrigger.update();
 

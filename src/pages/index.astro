@@ -55,6 +55,9 @@ const emailAddress = "volpebrody@gmail.com";
           Process
         </a>
 
+        <a class="transition-colors hover:text-accent" href={cvUrl} target="_blank" rel="noreferrer">
+           Curriculum Vitae
+        </a>
 
         <a class="transition-colors hover:text-accent" href="#about">
           About Me
@@ -85,21 +88,21 @@ const emailAddress = "volpebrody@gmail.com";
         >
           <Sparkles class="size-3.5 text-accent" />
 
-          UX/UI · Visual Design · Creative Development
+          Visual Design · Creative Development · Collaborative Problem Solving
         </div>
 
         <h1
-          class="font-display text-[clamp(3.4rem,8.5vw,8.4rem)] font-semibold leading-[0.84] tracking-[-0.075em]"
+  class="font-display text-[clamp(2.3rem,6vw,6rem)] font-semibold leading-[0.84] tracking-[-0.075em]"
         >
           <span class="hero-line block">Designing</span>
 
           <span
             class="hero-line block text-accent drop-shadow-[0_8px_28px_rgba(158,89,117,0.18)]"
           >
-            digital
+           With
           </span>
 
-          <span class="hero-line block">experiences.</span>
+          <span class="hero-line block"> Purpose.</span>
         </h1>
 
         <div
@@ -209,7 +212,7 @@ const emailAddress = "volpebrody@gmail.com";
           <div class="relative z-10 flex h-full flex-col justify-between">
             <div class="flex items-center justify-between">
               <span
-                class="rounded-full border border-ink/15 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
+               class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
               >
                 UX/UI · Unreal Engine
               </span>
@@ -245,9 +248,9 @@ const emailAddress = "volpebrody@gmail.com";
               </h3>
 
               <p class="mt-5 max-w-lg text-sm leading-6 text-ink/70">
-                A configurable training simulator that gives drone operators
-                a safe environment to practise flight, navigation, and search
-                procedures in challenging weather conditions.
+                A sandbox training simulator that gives drone operators
+                a safe environment to practice flight, navigation, and search
+                procedures in configurable weather conditions.
               </p>
             </div>
           </div>
@@ -260,7 +263,7 @@ const emailAddress = "volpebrody@gmail.com";
           <div class="flex h-full flex-col justify-between">
             <div class="flex items-center justify-between">
               <span
-                class="rounded-full border border-ink/20 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
+                class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
               >
                 UX/UI Case Study
               </span>
@@ -298,7 +301,7 @@ const emailAddress = "volpebrody@gmail.com";
                 Empire Donuts
               </h3>
 
-              <p class="mt-5 max-w-sm text-sm leading-6 text-ink/70">
+              <p class="mt-5 max-w-sm text-sm my-3 leading-6 text-ink/70">
                 A user-centred redesign that improves navigation, strengthens
                 visual hierarchy, and brings the ordering journey into one
                 clear, cohesive experience.
@@ -334,264 +337,343 @@ const emailAddress = "volpebrody@gmail.com";
         </article>
 
         <!-- MORE PROJECTS CAROUSEL -->
-        <section
-          class="reveal min-h-[410px] overflow-hidden rounded-[2rem] border border-ink/15 bg-gold p-7 lg:col-span-5"
-          aria-labelledby="more-projects-title"
+<section
+  class="reveal min-h-[410px] overflow-hidden rounded-[2rem] border border-ink/15 bg-gold p-7 lg:col-span-5"
+  aria-labelledby="more-projects-title"
+>
+  <!-- Header -->
+  <div class="mb-3 flex items-center justify-between gap-4">
+    <div>
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
+      >
+        More work
+      </p>
+
+      <h3
+        id="more-projects-title"
+        class="mt-1 font-display text-3xl font-semibold tracking-[-0.05em]"
+      >
+        Additional Projects
+      </h3>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        class="carousel-prev grid size-10 place-items-center rounded-full border border-ink/15 bg-surface/80 transition duration-300 hover:border-accent hover:bg-accent hover:text-white focus-visible:border-accent focus-visible:bg-accent focus-visible:text-white"
+        aria-label="Scroll to previous project"
+      >
+        <ChevronLeft class="size-5" />
+      </button>
+
+      <button
+        type="button"
+        class="carousel-next grid size-10 place-items-center rounded-full border border-ink/15 bg-surface/80 transition duration-300 hover:border-accent hover:bg-accent hover:text-white focus-visible:border-accent focus-visible:bg-accent focus-visible:text-white"
+        aria-label="Scroll to next project"
+      >
+        <ChevronRight class="size-5" />
+      </button>
+    </div>
+  </div>
+
+  <!--
+    Negative outer margin lets the carousel use the card's full width.
+    Matching px-3 and scroll-px-3 keep every snapped card away from
+    the clipped left and right edges.
+  -->
+  <div
+    class="project-carousel -mx-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pb-5 pt-4 scroll-px-3"
+  >
+    <!-- PROJECT 1 -->
+    <a
+      href={interactiveProjectUrl}
+      target="_blank"
+      rel="noreferrer"
+      class="group relative isolate flex min-h-[270px] basis-[85%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-ink/15 bg-sage p-5 transition-[border-color,box-shadow,filter] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(circle_at_75%_25%,rgba(255,250,240,0.7),transparent_48%)] before:opacity-0 before:transition-opacity before:duration-300 hover:border-accent/70 hover:shadow-[inset_0_0_0_1px_rgba(158,89,117,0.2),inset_0_-80px_100px_rgba(255,250,240,0.22),0_12px_30px_rgba(36,29,37,0.13)] hover:saturate-[1.08] hover:before:opacity-100 focus-visible:border-accent focus-visible:before:opacity-100 sm:basis-[75%]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
         >
-          <div class="mb-6 flex items-center justify-between gap-4">
-            <div>
-              <p
-                class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
-              >
-                More work
-              </p>
+          HTML · CSS · JavaScript
+        </span>
 
-              <h3
-                id="more-projects-title"
-                class="mt-1 font-display text-3xl font-semibold tracking-[-0.05em]"
-              >
-                Interactive Projects
-              </h3>
-            </div>
+        <ArrowUpRight
+          class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:rotate-6"
+        />
+      </div>
 
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                class="carousel-prev grid size-10 place-items-center rounded-full border border-ink/15 bg-surface/80 transition hover:border-accent hover:bg-accent hover:text-white"
-                aria-label="Scroll to previous project"
-              >
-                <ChevronLeft class="size-5" />
-              </button>
+      <Layers3
+        class="mx-auto size-20 text-accent transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110"
+        stroke-width="1.2"
+      />
 
-              <button
-                type="button"
-                class="carousel-next grid size-10 place-items-center rounded-full border border-ink/15 bg-surface/80 transition hover:border-accent hover:bg-accent hover:text-white"
-                aria-label="Scroll to next project"
-              >
-                <ChevronRight class="size-5" />
-              </button>
-            </div>
-          </div>
+      <div>
+        <p class="mb-1 text-xs font-medium text-ink/50">
+          01 — Web Project
+        </p>
 
-          <div
-            class="project-carousel flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
-          >
-            <!-- PROJECT 1 -->
-            <a
-              href={interactiveProjectUrl}
-              target="_blank"
-              rel="noreferrer"
-              class="group flex min-h-[270px] min-w-[85%] snap-start flex-col justify-between rounded-3xl border border-ink/15 bg-sage p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_45px_rgba(36,29,37,0.15)] sm:min-w-[75%]"
-            >
-              <div class="flex items-start justify-between gap-4">
-                <span
-                  class="rounded-full border border-ink/15 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
-                >
-                  HTML · CSS · JavaScript
-                </span>
+        <h4
+          class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
+        >
+          First Website
+        </h4>
 
-                <ArrowUpRight
-                  class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
+        <p class="mt-3 text-sm leading-6 text-ink/65">
+          My first attempt at a responsive web experience exploring
+          interactive UI behaviour and front-end development.
+        </p>
+      </div>
+    </a>
 
-              <Layers3
-                class="mx-auto size-20 text-accent"
-                stroke-width="1.2"
-              />
+    <!-- PROJECT 2 -->
+    <a
+      href="https://example.com/project-two"
+      target="_blank"
+      rel="noreferrer"
+      class="group relative isolate flex min-h-[270px] basis-[85%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-ink/15 bg-aqua p-5 transition-[border-color,box-shadow,filter] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(circle_at_75%_25%,rgba(255,250,240,0.7),transparent_48%)] before:opacity-0 before:transition-opacity before:duration-300 hover:border-accent/70 hover:shadow-[inset_0_0_0_1px_rgba(158,89,117,0.2),inset_0_-80px_100px_rgba(255,250,240,0.22),0_12px_30px_rgba(36,29,37,0.13)] hover:saturate-[1.08] hover:before:opacity-100 focus-visible:border-accent focus-visible:before:opacity-100 sm:basis-[75%]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
+        >
+          UI Prototype
+        </span>
 
-              <div>
-                <p class="mb-1 text-xs font-medium text-ink/50">
-                  01 — Web Project
-                </p>
+        <ArrowUpRight
+          class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:rotate-6"
+        />
+      </div>
 
-                <h4
-                  class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
-                >
-                  First Website
-                </h4>
+      <Code2
+        class="mx-auto size-20 text-accent transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:scale-110"
+        stroke-width="1.2"
+      />
 
-                <p class="mt-3 text-sm leading-6 text-ink/65">
-                  My first attempt at a responsive web experience exploring
-                  interactive UI behaviour and front-end development.
-                </p>
-              </div>
-            </a>
+      <div>
+        <p class="mb-1 text-xs font-medium text-ink/50">
+          02 — Prototype
+        </p>
 
-            <!-- PROJECT 2 -->
-            <a
-              href="https://example.com/project-two"
-              target="_blank"
-              rel="noreferrer"
-              class="group flex min-h-[270px] min-w-[85%] snap-start flex-col justify-between rounded-3xl border border-ink/15 bg-aqua p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_45px_rgba(36,29,37,0.15)] sm:min-w-[75%]"
-            >
-              <div class="flex items-start justify-between gap-4">
-                <span
-                  class="rounded-full border border-ink/15 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
-                >
-                  UI Prototype
-                </span>
+        <h4
+          class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
+        >
+          Project Name
+        </h4>
 
-                <ArrowUpRight
-                  class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
+        <p class="mt-3 text-sm leading-6 text-ink/65">
+          Add a short description explaining the project, its purpose,
+          and what you contributed.
+        </p>
+      </div>
+    </a>
 
-              <Code2
-                class="mx-auto size-20 text-accent"
-                stroke-width="1.2"
-              />
+    <!-- PROJECT 3 -->
+    <a
+      href="/Big_fish.mp4"
+      target="_blank"
+      rel="noreferrer"
+      class="group relative isolate flex min-h-[270px] basis-[85%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-ink/15 bg-orange p-5 transition-[border-color,box-shadow,filter] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(circle_at_75%_25%,rgba(255,250,240,0.7),transparent_48%)] before:opacity-0 before:transition-opacity before:duration-300 hover:border-accent/70 hover:shadow-[inset_0_0_0_1px_rgba(158,89,117,0.2),inset_0_-80px_100px_rgba(255,250,240,0.22),0_12px_30px_rgba(36,29,37,0.13)] hover:saturate-[1.08] hover:before:opacity-100 focus-visible:border-accent focus-visible:before:opacity-100 sm:basis-[75%]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
+        >
+          Creative Development
+        </span>
 
-              <div>
-                <p class="mb-1 text-xs font-medium text-ink/50">
-                  02 — Prototype
-                </p>
+        <ArrowUpRight
+          class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:rotate-6"
+        />
+      </div>
 
-                <h4
-                  class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
-                >
-                  Project Name
-                </h4>
+      <Sparkles
+        class="mx-auto size-20 text-accent transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110"
+        stroke-width="1.2"
+      />
 
-                <p class="mt-3 text-sm leading-6 text-ink/65">
-                  Add a short description explaining the project, its purpose,
-                  and what you contributed.
-                </p>
-              </div>
-            </a>
+      <div>
+        <p class="mb-1 text-xs font-medium text-ink/50">
+          03 — Animation
+        </p>
 
-            <!-- PROJECT 3 -->
-            <a
-              href="/Big_fish.mp4"
-              target="_blank"
-              rel="noreferrer"
-              class="group flex min-h-[270px] min-w-[85%] snap-start flex-col justify-between rounded-3xl border border-ink/15 bg-orange p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_45px_rgba(36,29,37,0.15)] sm:min-w-[75%]"
-            >
-              <div class="flex items-start justify-between gap-4">
-                <span
-                  class="rounded-full border border-ink/15 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
-                >
-                  Creative Development
-                </span>
+        <h4
+          class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
+        >
+          Stop Motion
+        </h4>
 
-                <ArrowUpRight
-                  class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
+        <p class="mt-3 text-sm leading-6 text-ink/65">
+          Web design is not the only creative area I’ve explored. I enjoy
+          a variety of creative pursuits—take my first stop-motion project,
+          for example.
+        </p>
+      </div>
+    </a>
 
-              <Sparkles
-                class="mx-auto size-20 text-accent"
-                stroke-width="1.2"
-              />
+    <!-- PROJECT 4 -->
+    <a
+      href="/UE5_video.mp4"
+      target="_blank"
+      rel="noreferrer"
+      class="group relative isolate flex min-h-[270px] basis-[85%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-ink/15 bg-coral p-5 transition-[border-color,box-shadow,filter] duration-300 ease-out before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(circle_at_75%_25%,rgba(255,250,240,0.7),transparent_48%)] before:opacity-0 before:transition-opacity before:duration-300 hover:border-accent/70 hover:shadow-[inset_0_0_0_1px_rgba(158,89,117,0.2),inset_0_-80px_100px_rgba(255,250,240,0.22),0_12px_30px_rgba(36,29,37,0.13)] hover:saturate-[1.08] hover:before:opacity-100 focus-visible:border-accent focus-visible:before:opacity-100 sm:basis-[75%]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
+        >
+          Creative Development
+        </span>
 
-              <div>
-                <p class="mb-1 text-xs font-medium text-ink/50">
-                  03 — Animation
-                </p>
+        <ArrowUpRight
+          class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:rotate-6"
+        />
+      </div>
 
-                <h4
-                  class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
-                >
-                  Stop Motion
-                </h4>
+      <Sparkles
+        class="mx-auto size-20 text-accent transition-transform duration-500 ease-out group-hover:-rotate-12 group-hover:scale-110"
+        stroke-width="1.2"
+      />
 
-                <p class="mt-3 text-sm leading-6 text-ink/65">
-                  Web design is not the only creative area I've explored. I
-                  enjoy a variety of creative pursuits—take my first stop
-                  motion project, for example.
-                </p>
-              </div>
-            </a>
+      <div>
+        <p class="mb-1 text-xs font-medium text-ink/50">
+          04 — Animation
+        </p>
 
-            <!-- PROJECT 4 -->
-            <a
-              href="/UE5_video.mp4"
-              target="_blank"
-              rel="noreferrer"
-              class="group flex min-h-[270px] min-w-[85%] snap-start flex-col justify-between rounded-3xl border border-ink/15 bg-coral p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_45px_rgba(36,29,37,0.15)] sm:min-w-[75%]"
-            >
-              <div class="flex items-start justify-between gap-4">
-                <span
-                  class="rounded-full border border-ink/15 bg-surface/75 px-3 py-1.5 text-xs font-semibold backdrop-blur"
-                >
-                  Creative Development
-                </span>
+        <h4
+          class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
+        >
+          UE5 Video
+        </h4>
 
-                <ArrowUpRight
-                  class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
+        <p class="mt-3 text-sm leading-6 text-ink/65">
+          I’ve explored how Unreal Engine can be used to create cinematic
+          experiences. This is a short video I created using UE5.
+        </p>
+      </div>
+    </a>
+  </div>
 
-              <Sparkles
-                class="mx-auto size-20 text-accent"
-                stroke-width="1.2"
-              />
-
-              <div>
-                <p class="mb-1 text-xs font-medium text-ink/50">
-                  04 — Animation
-                </p>
-
-                <h4
-                  class="font-display text-3xl font-semibold leading-none tracking-[-0.05em]"
-                >
-                  UE5 Video
-                </h4>
-
-                <p class="mt-3 text-sm leading-6 text-ink/65">
-                  I've explored how Unreal Engine can be used to create
-                  cinematic experiences. This is a short video I created using
-                  UE5.
-                </p>
-              </div>
-            </a>
-          </div>
-
-          <p class="mt-2 text-xs text-ink/50">
-            Drag, swipe, or use the arrow buttons to browse.
-          </p>
-        </section>
-
-        <!-- CV -->
+  <p class="mt-1 text-xs text-ink/50">
+    Drag, swipe, or use the arrow buttons to browse.
+  </p>
+</section>
+        <!-- QUADCOPTER VIDEO -->
         <a
-          href={cvUrl}
+          href="/quadcopter_video.mp4"
           target="_blank"
           rel="noreferrer"
-          class="project-card reveal grid min-h-[410px] place-items-center overflow-hidden rounded-[2rem] border border-ink/15 bg-accent p-7 text-white lg:col-span-7"
+          class="project-card group reveal relative min-h-[410px] overflow-hidden rounded-[2rem] border border-ink/15 bg-accent p-7 text-white lg:col-span-7"
         >
-          <div class="w-full text-center">
-            <p
-              class="mb-7 text-xs font-semibold uppercase tracking-[0.18em] text-white/75"
-            >
-              Experience · Skills · Education
-            </p>
+          <!-- Decorative background -->
+          <div
+            class="absolute -right-20 -top-24 size-80 rounded-full bg-coral/60 blur-3xl"
+            aria-hidden="true"
+          ></div>
 
-            <div class="flex items-center justify-center gap-4">
-              <span
-                class="font-display text-[clamp(5rem,12vw,9rem)] font-semibold leading-none tracking-[-0.08em]"
-              >
-                C
-              </span>
+          <div
+            class="absolute -bottom-28 left-[20%] size-72 rounded-full bg-orange/35 blur-3xl"
+            aria-hidden="true"
+          ></div>
 
-              <span
-                class="grid size-20 place-items-center rounded-full bg-gold text-ink sm:size-28"
-              >
-                <Sparkles class="size-9 sm:size-12" />
-              </span>
+          <div
+            class="relative z-10 grid min-h-[354px] items-center gap-10 sm:grid-cols-[1fr_0.9fr]"
+          >
+            <!-- Text -->
+            <div class="flex h-full flex-col justify-between">
+              <div class="flex items-center justify-between gap-4 sm:col-span-2">
+                <span
+                 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55"
+                >
+                  3D Modelling · Animation
+                </span>
 
-              <span
-                class="font-display text-[clamp(5rem,12vw,9rem)] font-semibold leading-none tracking-[-0.08em]"
-              >
-                V
-              </span>
+                <ArrowUpRight
+                  class="size-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </div>
+
+              <div class="mt-16 sm:mt-auto">
+                <p
+                  class="mb-2 text-sm font-medium text-white/65"
+                >
+                  04 — Autodesk Maya
+                </p>
+
+                <h3
+                  class="font-display text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-5xl"
+                >
+                  Quadcopter Video
+                </h3>
+
+                <p
+                  class="mt-5 max-w-md text-sm leading-6 text-white/80"
+                >
+                  The culmination of what I’ve learned about modelling, texturing,
+                  rigging, and animating 3D models using Autodesk Maya.
+                </p>
+
+                <span
+                  class="mt-7 inline-flex items-center gap-2 font-semibold text-gold"
+                >
+                  Watch the video
+
+                  <ArrowUpRight
+                    class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </div>
             </div>
 
-            <p
-              class="mx-auto mt-7 max-w-md text-sm leading-6 text-white/80"
+            <!-- Abstract quadcopter -->
+            <div
+              class="relative mx-auto aspect-square w-full max-w-[270px]"
+              aria-hidden="true"
             >
-              View my background, technical experience, education, and the
-              multidisciplinary skills I bring to a team.
-            </p>
+              <!-- Rotors -->
+              <div
+                class="absolute left-0 top-0 grid size-24 place-items-center rounded-full border-2 border-aqua bg-aqua/15 transition-transform duration-500 group-hover:rotate-45"
+              >
+                <div class="size-8 rounded-full bg-aqua"></div>
+              </div>
+
+              <div
+                class="absolute right-0 top-0 grid size-24 place-items-center rounded-full border-2 border-gold bg-gold/15 transition-transform duration-500 group-hover:-rotate-45"
+              >
+                <div class="size-8 rounded-full bg-gold"></div>
+              </div>
+
+              <div
+                class="absolute bottom-0 left-0 grid size-24 place-items-center rounded-full border-2 border-orange bg-orange/15 transition-transform duration-500 group-hover:-rotate-45"
+              >
+                <div class="size-8 rounded-full bg-orange"></div>
+              </div>
+
+              <div
+                class="absolute bottom-0 right-0 grid size-24 place-items-center rounded-full border-2 border-coral bg-coral/15 transition-transform duration-500 group-hover:rotate-45"
+              >
+                <div class="size-8 rounded-full bg-coral"></div>
+              </div>
+
+              <!-- Arms -->
+              <div
+                class="absolute left-1/2 top-1/2 h-3 w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-full bg-white/35"
+              ></div>
+
+              <div
+                class="absolute left-1/2 top-1/2 h-3 w-[78%] -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-white/35"
+              ></div>
+
+              <!-- Central body -->
+              <div
+                class="absolute left-1/2 top-1/2 grid size-28 -translate-x-1/2 -translate-y-1/2 rotate-45 place-items-center rounded-[2rem] border border-white/30 bg-white/90 shadow-[0_24px_55px_rgba(36,29,37,0.3)] transition-transform duration-500 group-hover:rotate-[55deg] group-hover:scale-105"
+              >
+                <div
+                  class="size-12 rounded-2xl bg-accent shadow-inner"
+                ></div>
+              </div>
+            </div>
           </div>
         </a>
       </div>
@@ -717,9 +799,9 @@ const emailAddress = "volpebrody@gmail.com";
           </p>
 
           <p class="mt-7 max-w-3xl text-base leading-8 text-ink/65">
-            I’m especially interested in roles where design and technology
-            overlap: UX/UI, product design, front-end development, real-time
-            applications, and creative technology. I enjoy learning new
+            I’m especially interested in roles where design, problem solving, and
+            collaboration intersect. Some of my Strengths: UX/UI, product design, 
+            critical thinking, team management and creative technology. I enjoy learning new
             tools, solving unfamiliar problems, and helping teams turn early
             ideas into clear and engaging experiences.
           </p>
