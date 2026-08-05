@@ -26,6 +26,68 @@ function initialiseCapabilities() {
   });
 }
 
+function initialiseAuroraField() {
+  const field = document.querySelector<HTMLElement>(".aurora-field");
+  if (!field) return;
+
+  let frame = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let ripple = 0;
+  let lastPointerX = window.innerWidth * 0.5;
+  let lastPointerY = window.innerHeight * 0.5;
+
+  const paint = () => {
+    currentX += (targetX - currentX) * 0.055;
+    currentY += (targetY - currentY) * 0.055;
+    ripple *= 0.94;
+    const scrollLimit = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      1,
+    );
+    const progress = Math.min(Math.max(window.scrollY / scrollLimit, 0), 1);
+
+    field.style.setProperty("--wave-x", currentX.toFixed(4));
+    field.style.setProperty("--wave-y", currentY.toFixed(4));
+    field.style.setProperty("--wave-ripple", ripple.toFixed(4));
+    field.style.setProperty("--aurora-scroll", `${progress * 150 - 35}px`);
+    field.style.setProperty(
+      "--aurora-scroll-reverse",
+      `${35 - progress * 115}px`,
+    );
+    frame = requestAnimationFrame(paint);
+  };
+
+  const requestPaint = () => {};
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType === "touch") return;
+    targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+    targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+    const distance = Math.hypot(
+      event.clientX - lastPointerX,
+      event.clientY - lastPointerY,
+    );
+    ripple = Math.min(1, ripple + distance / 650);
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+  };
+
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("scroll", requestPaint, { passive: true });
+  window.addEventListener("resize", requestPaint, { passive: true });
+  frame = requestAnimationFrame(paint);
+
+  cleanups.push(() => {
+    if (frame) cancelAnimationFrame(frame);
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("scroll", requestPaint);
+    window.removeEventListener("resize", requestPaint);
+  });
+}
+
 function initialiseLenis() {
 const lenis = new Lenis({
   anchors: {
@@ -231,6 +293,7 @@ function initialisePage() {
   if (reducedMotion) return;
 
   initialiseLenis();
+  initialiseAuroraField();
   initialiseMotion();
   initialiseScrollStory();
   void initialiseThreeHero();

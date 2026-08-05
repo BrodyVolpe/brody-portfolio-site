@@ -56,91 +56,120 @@ body {
   min-height: 100%;
   overflow-x: hidden;
   overflow-x: clip;
-
-  /*
-   * Each radial gradient is centred inside its own movable background layer.
-   * The layer positions and sizes are animated below.
-   */
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(126, 213, 222, 0.7) 0%,
-      rgba(126, 213, 222, 0.38) 32%,
-      transparent 68%
-    ),
-
-    radial-gradient(
-      circle at center,
-      rgba(158, 89, 117, 0.48) 0%,
-      rgba(158, 89, 117, 0.22) 38%,
-      transparent 70%
-    ),
-
-    radial-gradient(
-      circle at center,
-      rgba(222, 114, 110, 0.54) 0%,
-      rgba(222, 114, 110, 0.25) 40%,
-      transparent 72%
-    ),
-
-    radial-gradient(
-      circle at center,
-      rgba(245, 151, 77, 0.52) 0%,
-      rgba(245, 151, 77, 0.24) 40%,
-      transparent 72%
-    ),
-
-    radial-gradient(
-      circle at center,
-      rgba(231, 208, 108, 0.62) 0%,
-      rgba(231, 208, 108, 0.28) 42%,
-      transparent 74%
-    ),
-
-    radial-gradient(
-      circle at center,
-      rgba(126, 213, 222, 0.45) 0%,
-      rgba(126, 213, 222, 0.2) 40%,
-      transparent 72%
-    ),
-
-    linear-gradient(
-      180deg,
-      #f8f6e7 0%,
-      #e9efdb 14%,
-      #edf2e3 26%,
-      #f3dfe1 40%,
-      #f6d9d2 53%,
-      #f7dec8 67%,
-      #f2e5bd 81%,
-      #e9edd7 100%
-    );
-
-  background-repeat: no-repeat;
-
-  background-size:
-    52rem 52rem,
-    48rem 48rem,
-    54rem 54rem,
-    50rem 50rem,
-    54rem 54rem,
-    46rem 46rem,
-    100% 100%;
-
-  background-position:
-    calc(100% + 8rem) -10rem,
-    -12rem 23%,
-    calc(100% + 14rem) 42%,
-    -12rem 62%,
-    calc(100% + 10rem) 79%,
-    -10rem 96%,
-    center;
-
+  background: linear-gradient(
+    180deg,
+    #f8f6e7 0%,
+    #e7efdc 18%,
+    #f3e1e3 39%,
+    #f7d9ce 58%,
+    #f4e4b8 80%,
+    #e9edd7 100%
+  );
   color: var(--color-ink);
+}
 
-  animation: background-breathe 14s
-    cubic-bezier(0.45, 0, 0.55, 1)
-    infinite;
+.site-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * A fixed GPU-composited colour field sits above the page gradient and below
+ * all content. JavaScript updates only four CSS variables, keeping pointer and
+ * scroll interaction inexpensive.
+ */
+.aurora-field {
+  --wave-x: 0;
+  --wave-y: 0;
+  --wave-ripple: 0;
+  --aurora-scroll: 0px;
+  --aurora-scroll-reverse: 0px;
+  position: fixed;
+  inset: -18vh -14vw;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: rgba(233, 237, 215, 0.28);
+}
+
+.aurora-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(36, 29, 37, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 29, 37, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  transform: translate3d(calc(var(--wave-x) * -9px), calc(var(--wave-y) * -7px), 0);
+  opacity: calc(0.22 + var(--wave-ripple) * 0.18);
+}
+
+.palette-wave {
+  position: absolute;
+  display: block;
+  left: -18%;
+  width: 136%;
+  height: 44%;
+  border-radius: 50%;
+  filter: blur(72px);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  will-change: transform, border-radius;
+  animation: palette-wave-drift 18s ease-in-out infinite alternate;
+}
+
+.palette-wave--aqua {
+  top: -6%;
+  background: linear-gradient(100deg, transparent 2%, rgba(126, 213, 222, 0.62) 24%, rgba(233, 237, 215, 0.7) 52%, rgba(158, 89, 117, 0.3) 78%, transparent 98%);
+  transform: translate3d(calc(var(--wave-x) * 52px), calc(var(--wave-y) * 32px + var(--wave-ripple) * 34px), 0) rotate(calc(-4deg + var(--wave-y) * 3.5deg)) scaleY(calc(1 + var(--wave-ripple) * 0.16));
+}
+
+.palette-wave--coral {
+  top: 22%;
+  background: linear-gradient(82deg, transparent, rgba(158, 89, 117, 0.26) 15%, rgba(222, 114, 110, 0.56) 48%, rgba(245, 151, 77, 0.3) 82%, transparent);
+  transform: translate3d(calc(var(--wave-x) * -68px), calc(var(--wave-y) * -42px + var(--aurora-scroll-reverse)), 0) rotate(calc(5deg + var(--wave-x) * 4deg)) scaleY(calc(1 + var(--wave-ripple) * 0.2));
+  animation-delay: -6s;
+}
+
+.palette-wave--gold {
+  top: 53%;
+  background: linear-gradient(104deg, transparent, rgba(245, 151, 77, 0.35) 20%, rgba(231, 208, 108, 0.62) 52%, rgba(126, 213, 222, 0.24) 85%, transparent);
+  transform: translate3d(calc(var(--wave-x) * 76px), calc(var(--wave-y) * 48px + var(--aurora-scroll)), 0) rotate(calc(-5deg + var(--wave-y) * -3.5deg)) scaleY(calc(1 + var(--wave-ripple) * 0.17));
+  animation-delay: -11s;
+}
+
+.palette-wave--accent {
+  top: 78%;
+  background: linear-gradient(76deg, transparent, rgba(126, 213, 222, 0.32) 18%, rgba(158, 89, 117, 0.4) 50%, rgba(231, 208, 108, 0.34) 84%, transparent);
+  transform: translate3d(calc(var(--wave-x) * -58px), calc(var(--wave-y) * -36px + var(--aurora-scroll-reverse)), 0) rotate(calc(4deg + var(--wave-x) * -3.5deg)) scaleY(calc(1 + var(--wave-ripple) * 0.21));
+  animation-delay: -3s;
+}
+
+.palette-wave--vertical-aqua,
+.palette-wave--vertical-warm {
+  top: -18%;
+  bottom: auto;
+  width: 42%;
+  height: 136%;
+  opacity: 0.22;
+  animation-duration: 22s;
+}
+
+.palette-wave--vertical-aqua {
+  left: 5%;
+  background: linear-gradient(180deg, transparent, rgba(126, 213, 222, 0.58) 24%, rgba(233, 237, 215, 0.78) 52%, rgba(231, 208, 108, 0.34) 80%, transparent);
+  transform: translate3d(calc(var(--wave-x) * -44px + var(--wave-ripple) * -20px), calc(var(--wave-y) * 72px), 0) rotate(calc(3deg + var(--wave-x) * 3deg)) scaleX(calc(1 + var(--wave-ripple) * 0.18));
+  animation-delay: -8s;
+}
+
+.palette-wave--vertical-warm {
+  left: auto;
+  right: 4%;
+  background: linear-gradient(180deg, transparent, rgba(158, 89, 117, 0.28) 18%, rgba(222, 114, 110, 0.44) 48%, rgba(245, 151, 77, 0.32) 76%, transparent);
+  transform: translate3d(calc(var(--wave-x) * 46px + var(--wave-ripple) * 22px), calc(var(--wave-y) * -68px), 0) rotate(calc(-4deg + var(--wave-y) * -3deg)) scaleX(calc(1 + var(--wave-ripple) * 0.2));
+  animation-delay: -14s;
 }
 
 ::selection {
@@ -389,46 +418,17 @@ button:focus-visible {
   background: var(--color-coral);
 }
 
-@keyframes background-breathe {
-  0%,
-  100% {
-    background-size:
-      52rem 52rem,
-      48rem 48rem,
-      54rem 54rem,
-      50rem 50rem,
-      54rem 54rem,
-      46rem 46rem,
-      100% 100%;
-
-    background-position:
-      calc(100% + 8rem) -10rem,
-      -12rem 23%,
-      calc(100% + 14rem) 42%,
-      -12rem 62%,
-      calc(100% + 10rem) 79%,
-      -10rem 96%,
-      center;
+@keyframes palette-wave-drift {
+  0% {
+    border-radius: 48% 52% 44% 56% / 56% 44% 52% 48%;
   }
 
   50% {
-    background-size:
-      63rem 63rem,
-      58rem 58rem,
-      66rem 66rem,
-      61rem 61rem,
-      66rem 66rem,
-      56rem 56rem,
-      100% 100%;
+    border-radius: 58% 42% 55% 45% / 42% 58% 45% 55%;
+  }
 
-    background-position:
-      calc(100% + 1rem) -3rem,
-      -3rem 26%,
-      calc(100% + 4rem) 46%,
-      -2rem 58%,
-      calc(100% + 1rem) 83%,
-      -1rem 92%,
-      center;
+  100% {
+    border-radius: 43% 57% 48% 52% / 60% 40% 58% 42%;
   }
 }
 
@@ -438,7 +438,20 @@ button:focus-visible {
   }
 
   body {
+    background-attachment: scroll;
+  }
+
+  .aurora-field {
+    --wave-x: 0 !important;
+    --wave-y: 0 !important;
+    --wave-ripple: 0 !important;
+    --aurora-scroll: 0px !important;
+    --aurora-scroll-reverse: 0px !important;
+  }
+
+  .palette-wave {
     animation: none;
+    transition: none;
   }
 
   .interactive-orb,
@@ -457,6 +470,20 @@ button:focus-visible {
 }
 
 @media (max-width: 767px) {
+  .aurora-field {
+    inset: -10vh -35vw;
+  }
+
+  .palette-wave {
+    filter: blur(44px);
+    opacity: 0.27;
+  }
+
+  .palette-wave--vertical-aqua,
+  .palette-wave--vertical-warm {
+    opacity: 0.18;
+  }
+
   .capability-stage { display: grid; min-height: auto; gap: 0.75rem; padding: 1rem; }
   .capability-lines, .capability-core { display: none; }
   .capability-node, .capability--five { position: relative; inset: auto; width: 100%; min-height: 0; transform: none; }
